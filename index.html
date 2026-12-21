@@ -37,6 +37,11 @@ nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;font-size:15px;font-w
 nav a{text-decoration:none;white-space:nowrap;padding:10px 0;flex:none}
 nav a:hover{color:var(--red2)}
 @media(max-width:820px){nav{display:none}}
+.home{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:15px;text-decoration:none;flex:none;order:2}
+.home:hover{background:var(--red2)}
+.home svg{width:18px;height:18px}
+header nav{order:1}
+@media(max-width:820px){.home{margin-left:auto}}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700}
 .btn.w{background:#fff;color:var(--red)}
 .btn.o{border-color:#fff;color:#fff;background:transparent}
@@ -163,10 +168,11 @@ footer img{height:30px;width:auto;background:#fff;padding:3px 6px;border-radius:
 
 <header><div class="wrap">
   <img src="logo.jpg" alt="Đại học Huế – Viện Chuyển đổi số và Học liệu">
+  <a class="home" href="#top" aria-label="Trang chủ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
   <nav class="scroll"><a href="#chuong-trinh">Nội dung</a><a href="#cong-cu">Công cụ</a><a href="#giang-vien">Giảng viên</a><a href="#tham-gia">Tham gia</a></nav>
 </div></header>
 
-<section class="hero band"><div class="wrap">
+<section class="hero band" id="top"><div class="wrap">
   <div>
     <div class="kicker">Tập huấn trực tuyến · 19h00 thứ Tư 23/12/2026</div>
     <h1>Ứng dụng AI trong giảng dạy và nghiên cứu pháp luật</h1>
