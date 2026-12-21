@@ -152,6 +152,11 @@ blockquote{margin:18px 0 0;padding:0 0 0 18px;border-left:4px solid var(--red);f
 @media(max-width:760px){.join .wrap,.info{grid-template-columns:minmax(0,1fr)}.join .qr{max-width:260px}}
 footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
 footer img{height:30px;width:auto;background:#fff;padding:3px 6px;border-radius:4px}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--red2)}
+.totop svg{width:24px;height:24px}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 </style>
 </head>
 <body>
@@ -231,6 +236,8 @@ footer img{height:30px;width:auto;background:#fff;padding:3px 6px;border-radius:
   <span>Ứng dụng AI trong giảng dạy và nghiên cứu pháp luật · PGS.TS Nguyễn Quang Tuấn (GISHueAI)</span>
 </footer>
 
+<button class="totop" id="totop" type="button" aria-label="Về đầu trang" title="Về đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
 <script>
 {
 const mods=[
@@ -238,6 +245,10 @@ const mods=[
  {tool:"Chuyên đề 2",t:"Ứng dụng AI trong biên soạn bài giảng, học liệu và phát triển phương pháp giảng dạy ngành Luật",l:["Ứng dụng AI trong xây dựng đề cương học phần, thiết kế nội dung bài giảng và chuẩn hóa mục tiêu học tập theo chuẩn đầu ra.","Hỗ trợ biên soạn giáo trình, tài liệu học tập, tình huống pháp lý và bài tập thực hành.","Xây dựng tình huống giả định, mô phỏng phiên tòa, phiên tranh tụng và hoạt động xử lý tình huống pháp luật.","Ứng dụng AI trong thiết kế slide bài giảng, sơ đồ tư duy, infographic và học liệu trực quan hóa kiến thức pháp luật.","Sử dụng AI xây dựng ngân hàng câu hỏi, đề thi, câu hỏi trắc nghiệm, tự luận và công cụ đánh giá kết quả học tập.","Phát triển bài giảng điện tử, video bài giảng và học liệu số phục vụ đào tạo kết hợp, đào tạo trực tuyến."]}
 ];
 document.getElementById('mods').innerHTML=mods.map((m,i)=>`<div class="mod"><div class="n">${i+1}</div><div><span class="tool">${m.tool}</span><h3>${m.t}</h3><ul>${m.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+const tt=document.getElementById('totop');
+const upd=()=>tt.classList.toggle('on',scrollY>500);
+addEventListener('scroll',upd,{passive:true});upd();
+tt.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 }
 </script>
 </body>
